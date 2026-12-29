@@ -1,8 +1,25 @@
-# Chat & Data Lab
+# Emiliano Salgado | Software portfolio
 
-Seven transactional chatbots and three data engineering projects built in Python. Try a full conversation from the command line in seconds. Every project has its own data model, deterministic demo and measured capacity run.
+## My Work
 
-## Start here
+Seven chatbots and three data engineering projects built in Python and SQLite. Open a project below to read its recorded example, inspect the source code and see its database schema.
+
+**Start with [Quote Desk](projects/quote_desk/README.md#try-it)** to see how a wholesale buyer submits a parts list. The [recorded conversation](projects/quote_desk/README.md#try-it) follows a two-model order through review and handoff to sales for pricing. You can read it here on GitHub without installing anything. The demo uses a sample industrial catalog.
+
+| Project | Type | What it does |
+|---|---|---|
+| [Quote Desk](projects/quote_desk/README.md) | Chatbot | Build a multi-line industrial parts request, confirm its destination and release it to sales. |
+| [Stockroom](projects/stockroom/README.md) | Chatbot | Reserve warehouse stock without overselling, inspect holds and release inventory. |
+| [Parcel Trace](projects/parcel_trace/README.md) | Chatbot | Answer shipment questions from a carrier scan feed, including late-arriving scans. |
+| [Slot Book](projects/slot_book/README.md) | Chatbot | Find bookable equipment slots, enforce exclusive bookings and reclaim canceled slots. |
+| [Runbook Desk](projects/runbook_desk/README.md) | Chatbot | Search versioned runbooks, cite the matching passage and bookmark procedures. |
+| [Receivables Desk](projects/receivables/README.md) | Chatbot | Explain outstanding invoices against an idempotent remittance feed, in integer cents. |
+| [Incident Room](projects/incident_room/README.md) | Chatbot | Coordinate team incidents with atomic claims, owner-only resolution and an audit trail. |
+| [Ledger Gate](projects/ledger_gate/README.md) | Data engine | Reconcile two streaming payment feeds and surface missing references, currency differences and amount mismatches. |
+| [Signal Replay](projects/signal_replay/README.md) | Data engine | Replay a moving-average signal over historical bars with next-bar exposure and explicit transaction costs. |
+| [Catalog History](projects/catalog_history/README.md) | Data engine | Track effective-dated product versions and reconstruct the catalog at a past instant. |
+
+## Run the projects locally
 
 Use Python 3.10+ with SQLite 3.35+ and FTS5 enabled. All dependencies are part of the standard library. Run these commands from this directory.
 
@@ -15,19 +32,6 @@ python3 -m unittest discover -s tests -v
 ```
 
 Try `hold FILTER 3`, then `mine` and `release 1` in the stockroom chat. Type `/quit` to exit. Demo commands use a fresh in-memory database. Persistent commands take an explicit database path. The `--actor` flag simulates identity for trusted local testing.
-
-| Project | Type | What it does |
-|---|---|---|
-| [Quote Desk](projects/quote_desk/) | Chatbot | Build a multi-line industrial parts request, confirm its destination and release it to sales. |
-| [Stockroom](projects/stockroom/) | Chatbot | Reserve warehouse stock without overselling, inspect holds and release inventory. |
-| [Parcel Trace](projects/parcel_trace/) | Chatbot | Answer shipment questions from a carrier scan feed, including late-arriving scans. |
-| [Slot Book](projects/slot_book/) | Chatbot | Find bookable equipment slots, enforce exclusive bookings and reclaim canceled slots. |
-| [Runbook Desk](projects/runbook_desk/) | Chatbot | Search versioned runbooks, cite the matching passage and bookmark procedures. |
-| [Receivables Desk](projects/receivables/) | Chatbot | Explain outstanding invoices against an idempotent remittance feed, in integer cents. |
-| [Incident Room](projects/incident_room/) | Chatbot | Coordinate team incidents with atomic claims, owner-only resolution and an audit trail. |
-| [Ledger Gate](projects/ledger_gate/) | Data engine | Reconcile two streaming payment feeds and surface missing references, currency differences and amount mismatches. |
-| [Signal Replay](projects/signal_replay/) | Data engine | Replay a moving-average signal over historical bars with next-bar exposure and explicit transaction costs. |
-| [Catalog History](projects/catalog_history/) | Data engine | Track effective-dated product versions and reconstruct the catalog at a past instant. |
 
 ## Interactive demo
 
