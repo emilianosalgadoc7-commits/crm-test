@@ -1,0 +1,9 @@
+{
+  "input_records": 2000000,
+  "stored_records": 2000000,
+  "batch_size": 1000,
+  "input_bytes": 51000027,
+  "import_seconds": 10.504,
+  "reconciliation_seconds": 1.015,
+  "exception": "T000999999 | amount mismatch"
+}

@@ -1,0 +1,130 @@
+{
+  "python": "3.12.16",
+  "sqlite": "3.55.0",
+  "machine": "x86_64",
+  "method": "Sequential bulk SQL into isolated real schemas; count checked, 30 warm read queries; synthetic workload.",
+  "runs": [
+    {
+      "project": "quote_desk",
+      "table": "rfqs",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 3.7,
+      "database_mib": 92.6,
+      "lookup_sql": "SELECT id FROM rfqs WHERE buyer=? ORDER BY id DESC LIMIT 10",
+      "query_plan": [
+        "SEARCH rfqs USING COVERING INDEX buyer_history (buyer=?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0041
+    },
+    {
+      "project": "stockroom",
+      "table": "inventory",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 1.31,
+      "database_mib": 82.0,
+      "lookup_sql": "SELECT units FROM inventory WHERE sku=?",
+      "query_plan": [
+        "SEARCH inventory USING INDEX sqlite_autoindex_inventory_1 (sku=?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0025
+    },
+    {
+      "project": "parcel_trace",
+      "table": "scans",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 7.84,
+      "database_mib": 245.9,
+      "lookup_sql": "SELECT happened,status FROM scans WHERE tracking=? ORDER BY happened DESC,carrier_event DESC LIMIT 10",
+      "query_plan": [
+        "SEARCH scans USING INDEX tracking_timeline (tracking=?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0091
+    },
+    {
+      "project": "slot_book",
+      "table": "slots",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 5.33,
+      "database_mib": 105.5,
+      "lookup_sql": "SELECT id FROM slots s WHERE room=? AND NOT EXISTS (SELECT 1 FROM bookings b WHERE b.slot=s.id AND b.active=1)\n                  ORDER BY begins LIMIT 8",
+      "query_plan": [
+        "SEARCH s USING COVERING INDEX sqlite_autoindex_slots_1 (room=?)",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH b USING COVERING INDEX single_booking (slot=?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0051
+    },
+    {
+      "project": "runbook_desk",
+      "table": "articles",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 5.63,
+      "database_mib": 268.5,
+      "lookup_sql": "SELECT rowid FROM search_index WHERE search_index MATCH ? LIMIT 3",
+      "query_plan": [
+        "SCAN search_index VIRTUAL TABLE INDEX 0:M2"
+      ],
+      "warm_30_lookup_median_ms": 0.0161
+    },
+    {
+      "project": "receivables",
+      "table": "invoices",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 6.92,
+      "database_mib": 172.7,
+      "lookup_sql": "SELECT SUM(amount_cents-applied_cents) FROM invoices WHERE account=? AND applied_cents<amount_cents",
+      "query_plan": [
+        "SEARCH invoices USING INDEX open_invoices (account=?)"
+      ],
+      "warm_30_lookup_median_ms": 1.3379
+    },
+    {
+      "project": "incident_room",
+      "table": "incidents",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 6.52,
+      "database_mib": 135.4,
+      "lookup_sql": "SELECT id FROM incidents WHERE team=? AND state='open' ORDER BY id DESC LIMIT 10",
+      "query_plan": [
+        "SEARCH incidents USING COVERING INDEX team_queue (team=? AND state=?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0051
+    },
+    {
+      "project": "ledger_gate",
+      "table": "entries",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 2.07,
+      "database_mib": 114.7,
+      "lookup_sql": "SELECT source,cents FROM entries WHERE ref=? ORDER BY source",
+      "query_plan": [
+        "SEARCH entries USING INDEX by_reference (ref=?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0039
+    },
+    {
+      "project": "signal_replay",
+      "table": "bars",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 2.79,
+      "database_mib": 81.7,
+      "lookup_sql": "SELECT close_micros FROM bars WHERE symbol=? ORDER BY ts DESC LIMIT 100",
+      "query_plan": [
+        "SEARCH bars USING PRIMARY KEY (symbol=?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0191
+    },
+    {
+      "project": "catalog_history",
+      "table": "catalog_versions",
+      "rows": 2000000,
+      "load_and_analyze_seconds": 2.63,
+      "database_mib": 184.7,
+      "lookup_sql": "SELECT price_cents FROM catalog_versions WHERE sku=? AND valid_from<=? AND (valid_to IS NULL OR valid_to>?)\n                        ORDER BY valid_from DESC LIMIT 1",
+      "query_plan": [
+        "SEARCH catalog_versions USING PRIMARY KEY (sku=? AND valid_from<?)"
+      ],
+      "warm_30_lookup_median_ms": 0.0023
+    }
+  ]
+}
